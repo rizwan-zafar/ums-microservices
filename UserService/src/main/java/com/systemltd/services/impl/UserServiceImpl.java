@@ -6,7 +6,6 @@ import com.systemltd.services.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import com.systemltd.repository.UserRepository;
-import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -95,6 +94,16 @@ public class UserServiceImpl implements UserService {
                         user.getStatus()
                 ))
                 .collect(Collectors.toList());
+    }
+
+
+    public List<User> findUsersByRole(String role){
+      return   userRepository.fingRoleBasedUser(role);
+    }
+
+    public List<User> findUsersByEmailDomain(String domain)
+    {
+       return userRepository.findUsersByEmailDomain(domain);
     }
 
 }

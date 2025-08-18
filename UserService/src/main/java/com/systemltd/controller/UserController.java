@@ -19,7 +19,7 @@ public class UserController {
 
     @GetMapping
     public List<UserDto> getAllUsers() {
-    return userService.getAllUsers();
+        return userService.getAllUsers();
     }
 
     // Insert new user
@@ -45,5 +45,11 @@ public class UserController {
         return userService.findUserOfSubject(id);
     }
 
-
+    @GetMapping("/role/{role}")
+    public List<User> findUsersByRole(@PathVariable String role){
+        userService.findUsersByEmailDomain("@systemsltd.com").forEach(user->{
+            System.out.println(user.getEmail());
+        });
+        return  userService.findUsersByRole(role);
+    }
 }

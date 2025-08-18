@@ -10,4 +10,7 @@ public interface UserService {
     User createUser(User user);
     UserDto updateUser(Long id, User user);
     List<UserDto> findUserOfSubject(Long subjectId);
+
+    List<User> findUsersByRole(String role);
+    List<User> findUsersByEmailDomain(String domain);
 }
